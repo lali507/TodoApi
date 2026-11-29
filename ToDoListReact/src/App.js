@@ -12,6 +12,7 @@ function App() {
 
   async function createTodo(e) {
     e.preventDefault();
+    if (!newTodo.trim()) return;//ignore empty task
     await service.addTask(newTodo);
     setNewTodo("");//clear input
     await getTodos();//refresh tasks list (in order to see the new one)
