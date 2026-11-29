@@ -19,7 +19,11 @@ public partial class ToDoDbContext : DbContext
     public virtual DbSet<Item> Items { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseMySql("name=ToDoDB", Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.41-mysql"));
+    {
+        // ההגדרה נעשית ב-Program.cs; כאן רק אם הקונטקסט נוצר בלי DI
+        if (!optionsBuilder.IsConfigured)
+            optionsBuilder.UseMySql("name=ToDoDB", Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.41-mysql"));
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

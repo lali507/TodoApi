@@ -4,7 +4,10 @@ using TodoApi;
 var builder = WebApplication.CreateBuilder(args);
 
 // רישום ה-DbContext (מחרוזת החיבור נקראת מ-appsettings.json לפי השם ToDoDB)
-builder.Services.AddDbContext<ToDoDbContext>();
+var connectionString = builder.Configuration["ToDoDB"]
+    ?? throw new InvalidOperationException("Connection string 'ToDoDB' is missing");
+builder.Services.AddDbContext<ToDoDbContext>(options =>
+    options.UseMySql(connectionString, ServerVersion.Parse("8.0.41-mysql")));
 
 // הגדרת CORS פתוח לכולם
 builder.Services.AddCors(options =>
